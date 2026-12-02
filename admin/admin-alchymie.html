@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Správa alchymie</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("pozadi-admin.jpg");
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+    color: #eee4d2;
+    font-family: Georgia, serif;
+}
+
+.page {
+    width: min(1250px, 96vw);
+    margin: 30px auto;
+    padding: 28px;
+    background: rgba(20, 17, 14, 0.94);
+    border: 2px solid #6f5a3e;
+    box-shadow: 0 0 25px #000;
+}
+
+h1 {
+    text-align: center;
+    color: #d8c29d;
+}
+
+h2 {
+    color: #d8c29d;
+    margin-top: 28px;
+}
+
+button {
+    padding: 9px 15px;
+    margin: 4px;
+    background: #33291e;
+    color: #eee4d2;
+    border: 1px solid #8a704d;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: Georgia, serif;
+}
+
+button:hover {
+    background: #473827;
+    border-color: #b39468;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 8px;
+    background: #211b15;
+    color: #eee4d2;
+    border: 1px solid #6f5a3e;
+    border-radius: 4px;
+    font-family: Georgia, serif;
+}
+
+label {
+    display: block;
+    margin: 12px 0 5px;
+    color: #d8c29d;
+}
+
+#stavPrihlaseni {
+    text-align: center;
+    color: #d8c29d;
+}
+
+#zprava {
+    margin: 15px 0;
+    padding: 10px;
+    white-space: pre-wrap;
+}
+
+#zprava:empty {
+    display: none;
+}
+
+.chyba { color: #ffaaaa; }
+.uspech { color: #c4e4a8; }
+
+.table-wrap {
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+    table-layout: fixed;
+}
+
+th:nth-child(1), td:nth-child(1) { width: 16%; }
+th:nth-child(2), td:nth-child(2) { width: 9%; }
+th:nth-child(3), td:nth-child(3) { width: 22%; }
+th:nth-child(4), td:nth-child(4) { width: 10%; }
+th:nth-child(5), td:nth-child(5) { width: 25%; }
+th:nth-child(6), td:nth-child(6) { width: 10%; }
+th:nth-child(7), td:nth-child(7) { width: 8%; }
+
+th, td {
+    padding: 8px;
+    border: 1px solid #6f5a3e;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: break-word;
+}
+
+th {
+    background: #33291e;
+    color: #d8c29d;
+}
+
+tr:nth-child(even) {
+    background: rgba(70, 55, 39, .25);
+}
+
+.dole {
+    text-align: center;
+    margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+    .page {
+        padding: 15px;
+        margin: 15px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>Správa alchymie</h1>
+
+    <p id="stavPrihlaseni">Ověřuji přihlášení...</p>
+
+    <div id="zprava" role="status"></div>
+
+    <div id="obsah" hidden>
+
+        <h2>Administrace alchymistických receptů</h2>
+
+        <div>
+    <label for="filtrKategorie">Kategorie receptů</label>
+    <select id="filtrKategorie">
+        <option value="vse">Všechny recepty</option>
+        <option value="lektvary">Lektvary</option>
+        <option value="jedy">Jedy</option>
+        <option value="masti">Masti</option>
+        <option value="ostatni">Ostatní</option>
+    </select>
+</div>
+<div style="margin-top: 15px;">
+    <button type="button" id="novyRecept">
+        + Přidat nový recept
+    </button>
+</div>
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                
+                <th>Název</th>
+                <th>Kategorie</th>
+                <th>Výroba</th>
+                <th>Náročnost</th>
+                <th>Účinek</th>
+                <th>Cena</th>
+                <th>Akce</th>
+            </tr>
+        </thead>
+        <tbody id="seznamReceptu">
+            <tr>
+                <td colspan="7">Načítám recepty...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+<div id="formularReceptu" hidden>
+
+    <h2 id="nadpisFormulare">Nový recept</h2>
+
+    <input type="hidden" id="receptId">
+
+    <label for="receptJmeno">Název receptu</label>
+<input type="text" id="receptJmeno">
+
+<label for="receptCena">Cena výrobku</label>
+<input type="text" id="receptCena"
+    placeholder="Např. 5 stříbrných">
+
+    <label for="receptKategorie">Kategorie</label>
+    <select id="receptKategorie">
+        <option value="lektvary">Lektvary</option>
+        <option value="jedy">Jedy</option>
+        <option value="masti">Masti</option>
+        <option value="ostatni">Ostatní</option>
+    </select>
+
+    <label for="receptPopis">Popis</label>
+    <textarea id="receptPopis" rows="3"></textarea>
+
+    <label for="receptVyroba">Suroviny a pomůcky</label>
+    <textarea id="receptVyroba" rows="3"
+        placeholder="Např. Smradlavka, Hertel, 2× Voda, miska"></textarea>
+
+    <label for="receptNarocnost">Náročnost</label>
+    <input type="number" id="receptNarocnost" min="0">
+
+    <label for="receptUcinek">Účinek</label>
+    <textarea id="receptUcinek" rows="4"></textarea>
+
+    <div style="margin-top: 15px;">
+        <button type="button" id="ulozitRecept">Uložit recept</button>
+        <button type="button" id="zrusitFormular">Zrušit</button>
+    </div>
+
+</div>
+        <div class="dole">
+            <button type="button" id="zpet">
+                Zpět do administrace
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://xahjqqyjaxbhdmairkfr.supabase.co";
+const SUPABASE_KEY = "sb_publishable_OBIbH7JzU_A96jXlht_2FA_Yadsooqu";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const el = id => document.getElementById(id);
+
+function zobrazZpravu(text, chyba = false) {
+    el("zprava").textContent = text;
+    el("zprava").className = chyba ? "chyba" : "uspech";
+}
+
+function zobrazChybu(error) {
+    console.error(error);
+    zobrazZpravu(
+        "Operace se nepodařila: " +
+        (error.message || "Neznámá chyba."),
+        true
+    );
+}
+
+async function overitAdmina() {
+
+    const { data: { session }, error } =
+        await supabaseClient.auth.getSession();
+
+    if (error) {
+        el("stavPrihlaseni").textContent =
+            "Nepodařilo se ověřit přihlášení.";
+        zobrazChybu(error);
+        return;
+    }
+
+    if (!session) {
+        el("stavPrihlaseni").textContent =
+            "Nejsi přihlášen. Přihlas se do hry a stránku znovu otevři.";
+        return;
+    }
+
+    const { data: admin, error: adminError } =
+        await supabaseClient
+            .from("admini")
+            .select("user_id")
+            .eq("user_id", session.user.id)
+            .maybeSingle();
+
+    if (adminError) {
+        el("stavPrihlaseni").textContent =
+            "Nepodařilo se ověřit administrátorská práva.";
+        zobrazChybu(adminError);
+        return;
+    }
+
+    if (!admin) {
+        el("stavPrihlaseni").textContent =
+            "Tento účet nemá administrátorská práva.";
+        return;
+    }
+
+    el("stavPrihlaseni").textContent =
+        "Přihlášený administrátor";
+
+    el("obsah").hidden = false;
+}
+
+el("zpet").addEventListener("click", function() {
+    location.href = "admin.html";
+});
+
+async function nacistRecepty() {
+
+    const { data, error } = await supabaseClient
+        .from("alchymie_recepty")
+        .select("*")
+        .order("poradi", { ascending: true });
+
+    if (error) {
+        zobrazChybu(error);
+        return;
+    }
+
+    zobrazitRecepty(data);
+}
+
+function zobrazitRecepty(recepty) {
+
+    const kategorie = el("filtrKategorie").value;
+
+    const filtrovane = kategorie === "vse"
+        ? recepty
+        : recepty.filter(r => r.kategorie === kategorie);
+
+    const tbody = el("seznamReceptu");
+
+    if (filtrovane.length === 0) {
+        tbody.innerHTML =
+            '<tr><td colspan="7">Žádné recepty v této kategorii.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = "";
+
+    filtrovane.forEach(recept => {
+
+        const tr = document.createElement("tr");
+
+        [
+            recept.jmeno ?? "",
+            recept.kategorie ?? "",
+            recept.vyroba ?? "",
+            recept.narocnost ?? "",
+            recept.ucinek ?? "",
+            recept.cena ?? ""
+        ].forEach(hodnota => {
+            const td = document.createElement("td");
+            td.textContent = hodnota;
+            tr.appendChild(td);
+        });
+
+        const tdAkce = document.createElement("td");
+
+        const tlacitkoUpravit = document.createElement("button");
+        tlacitkoUpravit.textContent = "Upravit";
+
+        tlacitkoUpravit.addEventListener("click", function() {
+            upravitRecept(recept);
+        });
+
+        tdAkce.appendChild(tlacitkoUpravit);
+
+const tlacitkoSmazat = document.createElement("button");
+tlacitkoSmazat.textContent = "Smazat";
+
+tlacitkoSmazat.addEventListener("click", function() {
+    smazatRecept(recept);
+});
+
+tdAkce.appendChild(tlacitkoSmazat);
+
+tr.appendChild(tdAkce);
+
+        tbody.appendChild(tr);
+    });
+}
+
+el("filtrKategorie").addEventListener("change", nacistRecepty);
+
+async function spustitAdministraci() {
+    await overitAdmina();
+
+    if (!el("obsah").hidden) {
+        await nacistRecepty();
+    }
+}
+function otevritFormular() {
+
+    el("receptId").value = "";
+    el("receptId").dataset.puvodniNazev = "";
+    el("nadpisFormulare").textContent = "Nový recept";
+
+    el("receptJmeno").value = "";
+    el("receptCena").value = "";
+    el("receptKategorie").value = "lektvary";
+    el("receptPopis").value = "";
+    el("receptVyroba").value = "";
+    el("receptNarocnost").value = "";
+    el("receptUcinek").value = "";
+
+    el("formularReceptu").hidden = false;
+
+    el("formularReceptu").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+function upravitRecept(recept) {
+
+    el("receptId").value = recept.id;
+    el("receptId").dataset.puvodniNazev = recept.jmeno || "";
+    el("nadpisFormulare").textContent = "Upravit recept";
+
+    el("receptJmeno").value = recept.jmeno || "";
+    el("receptCena").value = recept.cena || "";
+    el("receptKategorie").value = recept.kategorie || "lektvary";
+    el("receptPopis").value = recept.popis || "";
+    el("receptVyroba").value = recept.vyroba || "";
+    el("receptNarocnost").value = recept.narocnost ?? "";
+    el("receptUcinek").value = recept.ucinek || "";
+
+    el("formularReceptu").hidden = false;
+
+    el("formularReceptu").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+}
+
+async function smazatRecept(recept) {
+
+    const potvrzeni = confirm(
+        "Opravdu chceš smazat recept „" + recept.jmeno + "“?\n\n" +
+        "Tuto akci nelze vrátit zpět."
+    );
+
+    if (!potvrzeni) return;
+
+    const { error } = await supabaseClient
+        .from("alchymie_recepty")
+        .delete()
+        .eq("id", recept.id);
+
+    if (error) {
+        zobrazChybu(error);
+        return;
+    }
+
+    zobrazZpravu("Recept „" + recept.jmeno + "“ byl smazán.");
+    await nacistRecepty();
+}
+
+function zavritFormular() {
+    el("formularReceptu").hidden = true;
+}
+
+async function synchronizovatVyrobekVCeniku(recept, puvodniNazev) {
+
+    const { data, error } = await supabaseClient
+        .from("cenik")
+        .select("obsah")
+        .eq("id", 1)
+        .single();
+
+    if (error) {
+        zobrazChybu(error);
+        return false;
+    }
+
+    const cenik = data.obsah || {};
+
+    if (!Array.isArray(cenik.alchymie_vyrobky)) {
+        cenik.alchymie_vyrobky = [];
+    }
+
+    let vyrobek = null;
+
+if (puvodniNazev && puvodniNazev !== recept.jmeno) {
+    vyrobek = cenik.alchymie_vyrobky.find(
+        p => p.nazev === puvodniNazev
+    );
+
+    if (vyrobek) {
+        vyrobek.nazev = recept.jmeno;
+    }
+}
+
+if (!vyrobek) {
+    vyrobek = cenik.alchymie_vyrobky.find(
+        p => p.nazev === recept.jmeno
+    );
+}
+
+    if (vyrobek) {
+        vyrobek.cena = recept.cena;
+    } else {
+        cenik.alchymie_vyrobky.push({
+            nazev: recept.jmeno,
+            cena: recept.cena,
+            kbel: 0.5,
+            zavesitelne: false,
+            kapacita_kbel: null
+        });
+    }
+
+    const { error: chybaUlozeni } = await supabaseClient
+        .from("cenik")
+        .update({
+            obsah: cenik,
+            updated_at: new Date().toISOString()
+        })
+        .eq("id", 1);
+
+    if (chybaUlozeni) {
+        zobrazChybu(chybaUlozeni);
+        return false;
+    }
+
+    return true;
+}
+
+async function ulozitNovyRecept() {
+
+    const id = el("receptId").value;
+    const puvodniNazev = el("receptId").dataset.puvodniNazev || "";
+
+    const recept = {
+        kategorie: el("receptKategorie").value,
+        jmeno: el("receptJmeno").value.trim(),
+        cena: el("receptCena").value.trim(),
+        popis: el("receptPopis").value.trim(),
+        vyroba: el("receptVyroba").value.trim(),
+        narocnost: Number(el("receptNarocnost").value),
+        ucinek: el("receptUcinek").value.trim()
+    };
+
+    if (
+    !recept.jmeno ||
+    !recept.cena ||
+    !recept.vyroba ||
+    !el("receptNarocnost").value ||
+    !recept.ucinek
+) {
+        zobrazZpravu("Vyplň název, cenu, výrobu, náročnost a účinek receptu.", true);
+        return;
+    }
+
+    let vysledek;
+
+    if (id) {
+        vysledek = await supabaseClient
+            .from("alchymie_recepty")
+            .update(recept)
+            .eq("id", id);
+    } else {
+
+    const { data: posledniRecepty, error: chybaPoradi } =
+        await supabaseClient
+            .from("alchymie_recepty")
+            .select("poradi")
+            .eq("kategorie", recept.kategorie)
+            .order("poradi", { ascending: false })
+            .limit(1);
+
+    if (chybaPoradi) {
+        zobrazChybu(chybaPoradi);
+        return;
+    }
+
+    recept.id = "recept_" + crypto.randomUUID();
+    recept.poradi = (posledniRecepty?.[0]?.poradi ?? 0) + 1;
+
+    vysledek = await supabaseClient
+        .from("alchymie_recepty")
+        .insert(recept);
+}
+
+    if (vysledek.error) {
+        zobrazChybu(vysledek.error);
+        return;
+    }
+
+const cenikUlozen = await synchronizovatVyrobekVCeniku(
+    recept,
+    puvodniNazev
+);
+
+if (!cenikUlozen) {
+    zobrazZpravu(
+        "Recept byl uložen, ale výrobek se nepodařilo zapsat do ceníku.",
+        true
+    );
+
+    zavritFormular();
+    await nacistRecepty();
+    return;
+}
+    zobrazZpravu(
+        id ? "Recept byl upraven." : "Nový recept byl uložen."
+    );
+
+    zavritFormular();
+    await nacistRecepty();
+}
+
+el("ulozitRecept").addEventListener("click", ulozitNovyRecept);
+
+el("novyRecept").addEventListener("click", otevritFormular);
+el("zrusitFormular").addEventListener("click", zavritFormular);
+spustitAdministraci();
+</script>
+
+</body>
+</html>
