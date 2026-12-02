@@ -54,28 +54,32 @@
             margin-bottom: 30px;
         }
 
-        .alchymie-tabulka {
-            width: 100%;
-            border-collapse: collapse;
-        }
+        .alchymie-tabulka,
+.tabulka-vyroba {
+    width: 100%;
+    border-collapse: collapse;
+}
 
-        .alchymie-tabulka th {
-          background: linear-gradient(
+.alchymie-tabulka th,
+.tabulka-vyroba th {
+    background: linear-gradient(
         180deg,
         rgba(210, 190, 155, 0.85) 0%,
         rgba(190, 165, 125, 0.75) 50%,
         rgba(145, 120, 85, 0.75) 100%
     );
-            color: #1a1510;
-            font-size: 16px;
-            border: 1px solid #6f5a3e;
-            padding: 10px;
-        }
+    color: #1a1510;
+    font-size: 16px;
+    text-align: center;
+    border: 1px solid #6f5a3e;
+    padding: 10px;
+}
 
-        .alchymie-tabulka td {
-            border: 1px solid #6f5a3e;
-            padding: 8px;
-        }
+.alchymie-tabulka td,
+.tabulka-vyroba td {
+    border: 1px solid #6f5a3e;
+    padding: 8px;
+}
 
         .alchymie-tabulka th:nth-child(1) {
             width: 70%;
@@ -131,8 +135,8 @@
 
 .alchymie-tabulky {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
     width: 100%;
 }
 
@@ -148,13 +152,16 @@
 }
 
 .alchymie-tabulky .alchymie-tabulka th:first-child {
-    width: 55%;
+    width: 72%;
 }
 
 .alchymie-tabulky .alchymie-tabulka th:nth-child(2) {
-    width: 45%;
+    width: 28%;
 }
 
+.alchymie-tabulky .alchymie-tabulka td:nth-child(2) {
+    text-align: center;
+}
 
 .alchymie-tabulky h2 {
     font-size: 21px;
@@ -197,6 +204,10 @@
     width: 100%;
     margin-top: 15px;
     clear: both;
+    padding: 20px;
+    border: 1px solid #6f5a3e;
+    background: rgba(30, 25, 20, 0.8);
+    box-sizing: border-box;
 }
 
 .tabulka-vyroba {
@@ -204,25 +215,6 @@
     border-collapse: collapse;
 }
 
-.tabulka-vyroba th {
-     background: linear-gradient(
-        180deg,
-        rgba(210, 190, 155, 0.85) 0%,
-        rgba(190, 165, 125, 0.75) 50%,
-        rgba(145, 120, 85, 0.75) 100%
-    );
-    font-size: 18px;
-    color: #1a1510;
-    text-align: center;
-}
-.tabulka-vyroba td {
-    border: 1px solid #6f5a3e;
-    padding: 6px;
-}
-
-.tabulka-vyroba th {
-    text-align: center;
-}
 
 .tabulka-vyroba td:last-child {
     text-align: center;
@@ -301,61 +293,28 @@
 }
 
 .tabulka-recepty th:nth-child(1) {
-    width: 11%;
+    width: 13%;
 }
 
 .tabulka-recepty th:nth-child(2) {
-    width: 25%;
+    width: 32%;
 }
 
 .tabulka-recepty th:nth-child(3) {
-    width: 19%;
+    width: 20%;
 }
 
 .tabulka-recepty th:nth-child(4) {
-    width: 22%;
+    width: 25%;
 }
 
 .tabulka-recepty th:nth-child(5) {
-    width: 8%;
+    width: 10%;
 }
 
-.tabulka-recepty th:nth-child(6) {
-    width: 7%;
-}
-
-.tabulka-recepty th:nth-child(7) {
-    width: 8%;
-}
-
-.tabulka-recepty td:nth-child(5),
-.tabulka-recepty td:nth-child(6),
-.tabulka-recepty td:nth-child(7) {
+.tabulka-recepty td:nth-child(5) {
     text-align: center;
     vertical-align: middle;
-}
-.pocet-lektvaru {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 5px;
-}
-
-.pocet-lektvaru span {
-    font-size: 17px;
-}
-
-.pocet-lektvaru > div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-}
-
-.pocet-lektvaru button {
-    padding: 3px 8px;
-    font-size: 14px;
-    margin: 0;
 }
 
 .tabulka-recepty button {
@@ -504,90 +463,41 @@ const supabaseClient = window.supabase.createClient(
             <tbody>
 
                 <tr>
-                    <td>Rudá nať</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('rudaNat', -1)">−</button>
-                            <span class="cislo" id="rudaNat">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('rudaNat', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Rudá nať</td>
+    <td><span class="cislo" id="rudaNat">0</span></td>
+</tr>
+                <tr>
+    <td>Plivník</td>
+    <td><span class="cislo" id="plivnik">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Plivník</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('plivnik', -1)">−</button>
-                            <span class="cislo" id="plivnik">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('plivnik', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Hertel</td>
+    <td><span class="cislo" id="hertel">0</span></td>
+</tr>
+
+               <tr>
+    <td>Zobatec</td>
+    <td><span class="cislo" id="zobatec">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Hertel</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('hertel', -1)">−</button>
-                            <span class="cislo" id="hertel">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('hertel', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Mečovníček</td>
+    <td><span class="cislo" id="mecovnicek">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Zobatec</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('zobatec', -1)">−</button>
-                            <span class="cislo" id="zobatec">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('zobatec', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Třapalka</td>
+    <td><span class="cislo" id="trapalka">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Mečovníček</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('mecovnicek', -1)">−</button>
-                            <span class="cislo" id="mecovnicek">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('mecovnicek', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>Třapalka</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('trapalka', -1)">−</button>
-                            <span class="cislo" id="trapalka">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('trapalka', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
-
-                <tr>
-                    <td>Zlatníček</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('zlatnicek', -1)">−</button>
-                            <span class="cislo" id="zlatnicek">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('zlatnicek', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Zlatníček</td>
+    <td><span class="cislo" id="zlatnicek">0</span></td>
+</tr>
 <tr>
     <td>Avelinská růže</td>
-    <td>
-        <div class="mnozstvi">
-            <button type="button" onclick="zmenitMnozstvi('avelinskaRuze', -1)">−</button>
-            <span class="cislo" id="avelinskaRuze">0</span>
-            <button type="button" onclick="zmenitMnozstvi('avelinskaRuze', 1)">+</button>
-        </div>
-    </td>
+    <td><span class="cislo" id="avelinskaRuze">0</span></td>
 </tr>
             </tbody>
         </table>
@@ -612,70 +522,33 @@ const supabaseClient = window.supabase.createClient(
             <tbody>
 
                 <tr>
-                    <td>Dubovenka</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('dubovenka', -1)">−</button>
-                            <span class="cislo" id="dubovenka">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('dubovenka', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Dubovenka</td>
+    <td><span class="cislo" id="dubovenka">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Smradlavka</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('smradlavka', -1)">−</button>
-                            <span class="cislo" id="smradlavka">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('smradlavka', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Smradlavka</td>
+    <td><span class="cislo" id="smradlavka">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Skřítě</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('skrite', -1)">−</button>
-                            <span class="cislo" id="skrite">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('skrite', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Skřítě</td>
+    <td><span class="cislo" id="skrite">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Loukotník</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('loukotnik', -1)">−</button>
-                            <span class="cislo" id="loukotnik">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('loukotnik', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Loukotník</td>
+    <td><span class="cislo" id="loukotnik">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Kameníček</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('kamenicek', -1)">−</button>
-                            <span class="cislo" id="kamenicek">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('kamenicek', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
-
+    <td>Kameníček</td>
+    <td><span class="cislo" id="kamenicek">0</span></td>
+</tr>
                 <tr>
-                    <td>Slizník</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('sliznik', -1)">−</button>
-                            <span class="cislo" id="sliznik">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('sliznik', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Slizník</td>
+    <td><span class="cislo" id="sliznik">0</span></td>
+</tr>
 
             </tbody>
         </table>
@@ -700,70 +573,81 @@ const supabaseClient = window.supabase.createClient(
             <tbody>
 
                 <tr>
-                    <td>Korálky</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('koralky', -1)">−</button>
-                            <span class="cislo" id="koralky">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('koralky', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Korálky</td>
+    <td><span class="cislo" id="koralky">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Sladký</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('sladky', -1)">−</button>
-                            <span class="cislo" id="sladky">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('sladky', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Sladký ořech</td>
+    <td><span class="cislo" id="sladky">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Kysle</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('kysle', -1)">−</button>
-                            <span class="cislo" id="kysle">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('kysle', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Kysle</td>
+    <td><span class="cislo" id="kysle">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Červenka</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('cervenka', -1)">−</button>
-                            <span class="cislo" id="cervenka">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('cervenka', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Červenka</td>
+    <td><span class="cislo" id="cervenka">0</span></td>
+</tr>
 
                 <tr>
-                    <td>Pálivý jazyk / jazýček</td>
-                    <td>
-                        <div class="mnozstvi">
-                            <button type="button" onclick="zmenitMnozstvi('palivyJazyk', -1)">−</button>
-                            <span class="cislo" id="palivyJazyk">0</span>
-                            <button type="button" onclick="zmenitMnozstvi('palivyJazyk', 1)">+</button>
-                        </div>
-                    </td>
-                </tr>
+    <td>Pálivý jazyk / jazýček</td>
+    <td><span class="cislo" id="palivyJazyk">0</span></td>
+</tr>
 
             </tbody>
         </table>
-    </div>
+   
   </div>  
+  <div class="sekce">
+
+    <h2>Ostatní suroviny</h2>
+
+    <table class="alchymie-tabulka">
+        <thead>
+            <tr>
+                <th>Surovina</th>
+                <th>Počet</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>Sůl</td>
+                <td><span id="sul">0</span></td>
+            </tr>
+            <tr>
+                <td>Sádlo / Lůj</td>
+                <td><span id="luj">0</span></td>
+            </tr>
+            <tr>
+                <td>Alkohol</td>
+                <td><span id="alkohol">0</span></td>
+            </tr>
+            <tr>
+                <td>Síra</td>
+                <td><span id="sira">0</span></td>
+            </tr>
+            <tr>
+                <td>Miska</td>
+                <td><span id="miska">0</span></td>
+            </tr>
+            <tr>
+                <td>Flakonek</td>
+                <td><span id="nadoba">0</span></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</div>
 <div class="vybaveni-suroviny">
 
    <table class="tabulka-vyroba">
     <thead>
         <tr>
-            <th colspan="2">Další suroviny</th>
+            <th colspan="2">Vybavení</th>
         </tr>
     </thead>
     <tbody>
@@ -777,75 +661,52 @@ const supabaseClient = window.supabase.createClient(
             </td>
         </tr>
             <tr>
-                <td>Sada na vaření</td>
-                <td><input type="checkbox" id="sadaVareni"></td>
-            </tr>
-            <tr>
-                <td>Aparatura</td>
-                <td><input type="checkbox" id="aparatura"></td>
-            </tr>
+    <td>Kotlík 2 l</td>
+    <td><span id="kotlik2l">Ne</span></td>
+</tr>
+<tr>
+    <td>Kotlík 5 l</td>
+    <td><span id="kotlik5l">Ne</span></td>
+</tr>
+<tr>
+    <td>Aparatura pro alchymii</td>
+    <td><span id="aparatura">Ne</span></td>
+</tr>
            
         </tbody>
     </table>
 
-    <table class="tabulka-vyroba">
-        <thead>
-            <tr>
-                <th colspan="2">Další suroviny</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>Sůl</td>
-                <td>
-                    <button type="button" onclick="zmenitMnozstvi('sul', -1)">−</button>
-                    <span id="sul">0</span>
-                    <button type="button" onclick="zmenitMnozstvi('sul', 1)">+</button>
-                </td>
-            </tr>
-           
-            <tr>
-                <td>Lůj</td>
-                <td>
-                    <button type="button" onclick="zmenitMnozstvi('luj', -1)">−</button>
-                    <span id="luj">0</span>
-                    <button type="button" onclick="zmenitMnozstvi('luj', 1)">+</button>
-                </td>
-            </tr>
-            <tr>
-                <td>Alkohol</td>
-                <td>
-                    <button type="button" onclick="zmenitMnozstvi('alkohol', -1)">−</button>
-                    <span id="alkohol">0</span>
-                    <button type="button" onclick="zmenitMnozstvi('alkohol', 1)">+</button>
-                </td>
-            </tr>
-            <tr>
-    <td>Síra</td>
-    <td>
-        <button type="button" onclick="zmenitMnozstvi('sira', -1)">−</button>
-        <span id="sira">0</span>
-        <button type="button" onclick="zmenitMnozstvi('sira', 1)">+</button>
-    </td>
-</tr>
-            <tr>
-    <td>Miska</td>
-    <td>
-        <button type="button" onclick="zmenitMnozstvi('miska', -1)">−</button>
-        <span id="miska">0</span>
-        <button type="button" onclick="zmenitMnozstvi('miska', 1)">+</button>
-    </td>
-</tr>
-            <tr>
-    <td>Nádoba</td>
-    <td>
-        <button type="button" onclick="zmenitMnozstvi('nadoba', -1)">−</button>
-        <span id="nadoba">0</span>
-        <button type="button" onclick="zmenitMnozstvi('nadoba', 1)">+</button>
-    </td>
-</tr>
-        </tbody>
-    </table>
+   <table class="tabulka-vyroba">
+    <thead>
+        <tr>
+            <th colspan="2">Výroba lektvarů</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Cílové zavazadlo</td>
+            <td>
+                <select id="ciloveZavazadloLektvaru" style="max-width: 100%;">
+                    <option value="">Žádné zavazadlo nevybráno</option>
+                </select>
+            </td>
+        </tr>
+        <tr>
+            <td>Vyrobit Lektvar</td>
+            <td>
+    <div style="display: flex; align-items: center; gap: 10px;">
+        <select id="vybranyLektvar" style="max-width: 100%; flex: 1;">
+            <option value="">Vyber lektvar</option>
+        </select>
+
+        <button type="button" id="vyrobitVybranyLektvar" style="white-space: nowrap;">
+            Vyrobit
+        </button>
+    </div>
+</td>
+        </tr>
+    </tbody>
+</table>
 
 </div>
 
@@ -863,8 +724,7 @@ const supabaseClient = window.supabase.createClient(
                 <th>Výroba</th>
                 <th>Účinek</th>
                 <th>Obtížnost</th>
-                <th>Počet</th>
-                <th>Vyrobit</th>
+
             </tr>
         </thead>
 
@@ -883,8 +743,7 @@ const supabaseClient = window.supabase.createClient(
                 <th>Výroba</th>
                 <th>Účinek</th>
                 <th>Obtížnost</th>
-                <th>Počet</th>
-                <th>Vyrobit</th>
+
             </tr>
         </thead>
 
@@ -903,8 +762,7 @@ const supabaseClient = window.supabase.createClient(
                 <th>Výroba</th>
                 <th>Účinek</th>
                 <th>Obtížnost</th>
-                <th>Počet</th>
-                <th>Vyrobit</th>
+
             </tr>
         </thead>
 
@@ -923,8 +781,7 @@ const supabaseClient = window.supabase.createClient(
                 <th>Výroba</th>
                 <th>Účinek</th>
                 <th>Obtížnost</th>
-                <th>Počet</th>
-                <th>Vyrobit</th>
+
             </tr>
         </thead>
 
@@ -973,30 +830,27 @@ async function nacistPostavu() {
 
     document.getElementById("info").textContent =
         postava.jmeno || "Bez jména";
+    await nacistCenik();
+    await nacistAlchemii();
 
-       nacistAlchemii();
-    zobrazitVyberVakuProAlchymii();
+const receptyNacteny = await nacistReceptyZDatabaze();
+
+if (receptyNacteny) {
+    zobrazitReceptyLektvary();
+    zobrazitReceptyJedy();
+    zobrazitReceptyMasti();
+    zobrazitReceptyOstatni();
+
+    nacistAlchemii();
+}
+obnovitSurovinyZInventare();
+obnovitPomuckyZInventare();
+zobrazitVyberVakuProAlchymii();
+zobrazitVyberCilovehoZavazadla();
+zobrazitVyberLektvaru();
 }
 
 nacistPostavu();
-
-
-/* Změna množství */
-
-function zmenitMnozstvi(co, zmena) {
-
-    const prvek = document.getElementById(co);
-
-    let hodnota = parseInt(prvek.textContent) || 0;
-
-    hodnota += zmena;
-
-    if (hodnota < 0) {
-        hodnota = 0;
-    }
-
-    prvek.textContent = hodnota;
-}
 
 
 /* Uložení */
@@ -1040,13 +894,7 @@ async function ulozitAlchymii() {
         miska: parseInt(document.getElementById("miska").textContent) || 0,
         nadoba: parseInt(document.getElementById("nadoba").textContent) || 0,
 
-        sadaVareni: document.getElementById("sadaVareni").checked,
-        aparatura: document.getElementById("aparatura").checked,
-   
-
-               recepty: postava.alchymie && postava.alchymie.recepty
-            ? postava.alchymie.recepty
-            : {},
+           
 
         znameRecepty: postava.alchymie && postava.alchymie.znameRecepty
             ? postava.alchymie.znameRecepty
@@ -1078,8 +926,6 @@ setTimeout(function() {
 
 /* Načtení */
 
-
-
 function nacistAlchemii() {
 
     if (!postava || !postava.alchymie) {
@@ -1089,6 +935,10 @@ function nacistAlchemii() {
     const alchymie = postava.alchymie;
 
     Object.keys(alchymie).forEach(function(klic) {
+
+    if (klic === "sadaVareni" || klic === "aparatura") {
+        return;
+    }
 
     const prvek = document.getElementById(klic);
 
@@ -1106,15 +956,7 @@ function nacistAlchemii() {
     }
 
 });
-if (alchymie.recepty) {
-    Object.keys(alchymie.recepty).forEach(function(id) {
-        const pocet = document.getElementById("pocet-" + id);
 
-        if (pocet) {
-            pocet.textContent = alchymie.recepty[id];
-        }
-    });
-}
 if (alchymie.znameRecepty) {
     Object.keys(alchymie.znameRecepty).forEach(function(id) {
         const checkbox = document.getElementById("znam-" + id);
@@ -1130,285 +972,82 @@ if (alchymie.znameRecepty) {
     });
 }
 }
-const receptyLektvaryData = [
-    {
-        id: "rudolazskeVino",
-        jmeno: "Rudolažské víno",
-        popis: "Lehce alkoholický, temně rudý a mírně léčivý lektvar. Silná kořeněná vůně a nasládlá chuť.",
-        vyroba: "3× Rudá nať, voda, nádoba, sada na vaření",
-        ucinek: "Působí 2 dny. Každý den vyléčí = 1/2 OD + 1.",
-        narocnost: 15
-    },
-    {
-        id: "darJagaw",
-        jmeno: "Dar Jagaw",
-        popis: "Silný léčivý lektvar, žluté barvy, aromatické vůně a nahořklé chuti.",
-        vyroba: "Zlatníček, Červenka, Hertel, nádoba, voda, aparatura",
-        ucinek: "Ihned vyléčí 3 × OD.",
-        narocnost: 30
-    },
-    {
-        id: "jaskovoLektvar",
-        jmeno: "Jaškovo lektvar",
-        popis: "Prastarý lektvar posilující imunitu, vytvořený jedním ze zakladatelů řádu Prozření.",
-        vyroba: "2× Kysle, Třapalka, nádoba, voda, sada na vaření",
-        ucinek: "Odolnost nemoci +5, účinkuje 3 dny.",
-        narocnost: 20
-    },
-    {
-        id: "sladkyPrach",
-        jmeno: "Sladký prach",
-        popis: "Mírně návykový šnupací prášek, silně posilující.",
-        vyroba: "Sladký ořech, Dubovenka, miska, sada na vaření",
-        ucinek: "Hbitost +2, působí 2 hodiny.",
-        narocnost: 18
-    },
-    {
-        id: "morskyZaludek",
-        jmeno: "Mořský žaludek",
-        popis: "Hustý nažloutlý nápoj velmi nepříjemné chuti.",
-        vyroba: "Kysle, Červenka, Pálivý jazyk, Sladký ořech, nádoba, voda, sada na vaření",
-        ucinek: "Na den výrazně potlačuje nevolnost a závratě způsobené plavbou a houpáním lodi.",
-        narocnost: 20
-    },
-    {
-        id: "silaHrysala",
-        jmeno: "Síla Hryšala",
-        popis: "Hustý hnědý lektvar s výraznou ořechovou chutí.",
-        vyroba: "Dubovenka, Sladký ořech, Zobatec, nádoba, voda, sada na vaření",
-        ucinek: "Břemena +4, působí 6 hodin.",
-        narocnost: 22
-    },
-    {
-        id: "druhyDech",
-        jmeno: "Druhý dech",
-        popis: "Světle zelený lektvar s ostrou bylinnou vůní.",
-        vyroba: "Mečovníček, Třapalka, Kysle, Červenka, nádoba, voda, sada na vaření",
-        ucinek: "Atletika +4, působí 6 hodin.",
-        narocnost: 22
-    },
-    {
-        id: "okoLovce",
-        jmeno: "Oko lovce",
-        popis: "Zlatavý nápoj s nahořklou chutí.",
-        vyroba: "Zlatníček, Zobatec, Korálky, nádoba, voda, sada na vaření",
-        ucinek: "Všímavost +4, působí 6 hodin.",
-        narocnost: 24
-    },
-    {
-        id: "pevnePouto",
-        jmeno: "Pevné pouto",
-        popis: "Hustý jantarový lektvar s lehce kovovou chutí.",
-        vyroba: "Zobatec, Třapalka, Kameníček, nádoba, voda, aparatura",
-        ucinek: "Odolnost nemoci +10 na 5 dnů.",
-        narocnost: 28
-    },
-    {
-        id: "serumZapomneni",
-        jmeno: "Sérum zapomnění",
-        popis: "Průhledný lektvar bez chuti a téměř bez zápachu.",
-        vyroba: "Slizník, Skřítě, 2× Kysle, Korálky, nádoba, voda, aparatura",
-        ucinek: "Po požití způsobí výpadek paměti na poslední 2 dny (jedy 25), poté Sebeovládání 25.",
-        narocnost: 28
-    },
-    {
-        id: "telomorkaProtijed",
-        jmeno: "Tělomorka protijed",
-        popis: "Nažloutlý lektvar výrazné chuti.",
-        vyroba: "2× Červenka, Hertel, voda, nádoba, sada na vaření",
-        ucinek: "Vyléčí efekt otravy Tělomorkou.",
-        narocnost: 20
-    },
-    {
-        id: "kralovrahProtijed",
-        jmeno: "Královrah protijed",
-        popis: "Sytě zelený lektvar s příjemnou bylinnou chutí a nepříjemným zápachem.",
-        vyroba: "Skřítě, 2× Loukotník, Třapalka, voda, nádoba, aparatura",
-        ucinek: "Vyléčí efekt otravy Královrahem.",
-        narocnost: 25
-    },
-    {
-        id: "cernyVdovecProtijed",
-        jmeno: "Černý vdovec protijed",
-        popis: "Velmi zapáchající lektvar černé barvy a hořké chuti.",
-        vyroba: "2× Plivník, Skřítě, 2× Slizník, nádoba, voda, aparatura",
-        ucinek: "Vyléčí efekt otravy Černým vdovcem.",
-        narocnost: 30
-    }
-];
 
-const receptyJedyData = [
-    {
-        id: "telomorka",
-        jmeno: "Tělomorka",
-        popis: "Slabý jed nažloutlé barvy, lehké nasládlé chuti a vůně.",
-        vyroba: "2× Červenka, Mečovníček, voda, nádoba, sada na vaření",
-        ucinek: "OD Jedy 20. Každý den Jedy / 20 = neúspěch −1/2 OD.",
-        narocnost: 20
-    },
-    {
-        id: "kralovrah",
-        jmeno: "Královrah",
-        popis: "Středně silný jed bez barvy, zápachu a chuti.",
-        vyroba: "Skřítě, 2× Korálky, Třapalka, voda, nádoba, aparatura",
-        ucinek: "OD Jedy 25. Každý den Jedy 28 = neúspěch −OD +1.",
-        narocnost: 25
-    },
-    {
-        id: "polibekVdovy",
-        jmeno: "Polibek vdovy",
-        popis: "Nejsilnější známý jed, který používají Avelinské vdovy. Bez zápachu, lehce nasládlý, bez barvy.",
-        vyroba: "3× Avelinská růže, Rudá nať, Slizník, 2× Červenka, voda, nádoba, aparatura",
-        ucinek: "OD Jedy 32. Každý den Jedy 35 = neúspěch −2× OD +5.",
-        narocnost: 35
-    },
-    {
-        id: "pavucinka",
-        jmeno: "Pavučinka",
-        popis: "Žlutý lektvar trpké chuti, bez zápachu.",
-        vyroba: "2× Loukotník, Hertel, nádoba, aparatura, voda",
-        ucinek: "Jedy 30, okamžitá paralýza. Osoba vnímá vše, co se kolem děje. Každou hodinu Jedy −5.",
-        narocnost: 25
-    },
-    {
-        id: "nocniMura",
-        jmeno: "Noční můra",
-        popis: "Uspávací prášek, lehce aromatický, kyselé chuti. Při snech způsobuje zlé sny.",
-        vyroba: "Kysle, Pálivý jazyk, Mečovníček, miska, aparatura",
-        ucinek: "Po vdechnutí způsobí uspání cíle, Jedy 22. Každou hodinu Jedy −2.",
-        narocnost: 20
-    },
-    {
-        id: "cernyVdovec",
-        jmeno: "Černý vdovec",
-        popis: "Hustý černofialový jed bez výrazného zápachu.",
-        vyroba: "2× Plivník, Slizník, Skřítě, 2× Korálky, nádoba, voda, aparatura",
-        ucinek: "Silný jed. Jedy 30. Při neúspěchu každý den −OD +4.",
-        narocnost: 30
-    }
-];
+let receptyLektvaryData = [];
+let receptyJedyData = [];
+let receptyMastiData = [];
+let receptyOstatniData = [];
 
-const receptyMastiData = [
-    {
-        id: "lecivyMed",
-        jmeno: "Léčivý med",
-        popis: "Zlatavá sladká mast urychlující léčení.",
-        vyroba: "Lůj, Mečovníček, Kysle, miska, sada na vaření",
-        ucinek: "Působí 4 dny. Každý den vyléčí = OD +1.",
-        narocnost: 20
-    },
-    {
-        id: "palivaMast",
-        jmeno: "Pálivá mast",
-        popis: "Hřejivá mast užívaná vojáky na prokrvení svalů.",
-        vyroba: "Lůj, Třapalka, Pálivý jazyk, miska, sada na vaření",
-        ucinek: "Výdrž +5, působí 1 den.",
-        narocnost: 16
-    },
-    {
-        id: "krevniZastavovac",
-        jmeno: "Krevní zastavovač",
-        popis: "Hustá tmavě zelená mast s výraznou bylinnou vůní.",
-        vyroba: "2× Loukotník, Mečovníček, Zlatníček, Lůj, miska, sada na vaření",
-        ucinek: "Přiložený na čerstvou ránu zastaví krvácení a urychlí její zacelení. Ošetření +7.",
-        narocnost: 22
-    },
-    {
-        id: "bezstopovyBalzam",
-        jmeno: "Bezstopový balzám",
-        popis: "Šedavá mast téměř bez vůně. Po nanesení zanechá na kůži lehce chladivý pocit.",
-        vyroba: "Smradlavka, Hertel, Sladký ořech, Lůj, miska, sada na vaření",
-        ucinek: "Na 24 hodin výrazně potlačí přirozený pach těla. Ztíží stopování podle čichu.",
-        narocnost: 20
-    },
-    {
-        id: "certik",
-        jmeno: "Čertík",
-        popis: "Modravá mast, která při dotyku pálí jako oheň.",
-        vyroba: "Kameníček, Pálivý jazyk, síra, Lůj, miska, aparatura",
-        ucinek: "10 dávek. Každá dávka zvyšuje poškození zbraně o 2, pokud alespoň 1 poškození projde zbrojí.",
-        narocnost: 23
-    }
-];
+async function nacistReceptyZDatabaze() {
 
-const receptyOstatniData = [
-    {
-        id: "cichaciSul",
-        jmeno: "Čichací sůl",
-        popis: "Bílý prášek s velmi ostrým, štiplavým zápachem. Uchovává se v malé lahvičce.",
-        vyroba: "Třapalka, Smradlavka, sůl, miska",
-        ucinek: "Po přičichnutí okamžitě probere omráčeného nebo spícího člověka. Na krátkou dobu odstraní ospalost. Výdrž +3.",
-        narocnost: 15
-    },
-    {
-        id: "kyselinaLeptava",
-        jmeno: "Kyselina leptavá",
-        popis: "Čirá až slabě nažloutlá kapalina. Silně leptá kov, dřevo i kůži.",
-        vyroba: "Hertel, Pálivý jazyk, alkohol, nádoba, voda, aparatura",
-        ucinek: "Dokáže naleptat měkké kovy (poškození 4 Ž).",
-        narocnost: 22
-    },
-    {
-        id: "kyselinaZrava",
-        jmeno: "Kyselina žravá",
-        popis: "Hustší tmavá kapalina, která při kontaktu s povrchem slabě kouří.",
-        vyroba: "Slizník, Plyvník, alkohol, síra, voda, aparatura",
-        ucinek: "Silná kyselina. Dokáže rozleptat i tvrdé kovy a slitiny (poškození 10 Ž).",
-        narocnost: 30
-    },
-    {
-        id: "krevniStopar",
-        jmeno: "Krevní stopař",
-        popis: "Tmavě červený roztok, který se nanáší na předmět nebo místo, kde mohla být krev.",
-        vyroba: "Rudá nať, Červenka, Korálky, voda, nádoba, sada na vaření",
-        ucinek: "Po nanesení se zbarví, pokud je v okolí krev. Čerstvá krev reaguje silněji. Funguje i na malé množství zaschlé krve.",
-        narocnost: 18
-    },
-    {
-        id: "slabyJedokaz",
-        jmeno: "Slabý jedokaz",
-        popis: "Čirá tekutina, která se po kontaktu s jedem zbarví.",
-        vyroba: "Zlatníček, Červenka, 1× Skřítě, nádoba, voda, aparatura",
-        ucinek: "Odhalí přítomnost jedů (Královrah, Tělomorka) v jídle, nápoji nebo na předmětu.",
-        narocnost: 25
-    },
-    {
-        id: "dymovaKoule",
-        jmeno: "Dýmová koule",
-        popis: "Malá keramická nádoba naplněná směsí, která po rozbití vytváří hustý šedý dým.",
-        vyroba: "Smradlavka, Třapalka, Slizník, síra, sada na vaření, nádoba",
-        ucinek: "Po rozbití vytvoří během několika okamžiků hustý dým na ploše několika metrů. Trvá přibližně 5 minut.",
-        narocnost: 20
-    },
-    {
-        id: "zlatyRytir",
-        jmeno: "Zlatý rytíř",
-        popis: "Zlatý parfém s příjemnou vůní.",
-        vyroba: "Sladký ořech, Zlatníček, Korálky, nádoba, voda, aparatura",
-        ucinek: "Charisma +3, působí 6 hodin.",
-        narocnost: 24
-    },
-    {
-        id: "mluvka",
-        jmeno: "Mluvka",
-        popis: "Téměř bezbarvá kapalina, lehce nahořklá.",
-        vyroba: "Zlatníček, Slizník, Červenka, Kameníček, nádoba, voda, aparatura",
-        ucinek: "Po požití má postižený značně ztíženou možnost vědomě lhát. Trvá přibližně 1 hodinu. Přetvářka −15.",
-        narocnost: 30
-    },
-    {
-        id: "cisticiRoztok",
-        jmeno: "Čistící roztok",
-        popis: "Průhledná tekutina s lehce antiseptickou vůní.",
-        vyroba: "Loukotník, Kameníček, Mečovníček, nádoba, voda, sada na vaření",
-        ucinek: "Po vyčištění rány odstraní nečistoty a výrazně snižuje riziko zanícení. Ošetření +5.",
-        narocnost: 21
+    const { data, error } = await supabaseClient
+        .from("alchymie_recepty")
+        .select("*")
+        .order("poradi", { ascending: true });
+
+    if (error) {
+        console.error("Chyba při načítání receptů:", {
+    message: error.message,
+    details: error.details,
+    hint: error.hint,
+    code: error.code
+});
+        zobrazitHlasku("Recepty se nepodařilo načíst z databáze.");
+        return false;
     }
-];
+
+    receptyLektvaryData = data.filter(r => r.kategorie === "lektvary");
+    receptyJedyData = data.filter(r => r.kategorie === "jedy");
+    receptyMastiData = data.filter(r => r.kategorie === "masti");
+    receptyOstatniData = data.filter(r => r.kategorie === "ostatni");
+
+    return true;
+}
+
+async function nacistCenik() {
+
+    const { data, error } = await supabaseClient
+        .from("cenik")
+        .select("obsah")
+        .eq("id", 1)
+        .single();
+
+    if (error) {
+        console.error("Chyba při načítání ceníku:", error);
+        return;
+    }
+
+    cenikData = data.obsah || {};
+}
+
+
 
 /* =========================
    VÝROBA
 ========================= */
+
+const rostlinneSurovinyID = {
+    "Rudá nať": "rudaNat",
+    "Plivník": "plivnik",
+    "Hertel": "hertel",
+    "Zobatec": "zobatec",
+    "Mečovníček": "mecovnicek",
+    "Třapalka": "trapalka",
+    "Zlatníček": "zlatnicek",
+    "Avelinská růže": "avelinskaRuze",
+    "Dubovenka": "dubovenka",
+    "Smradlavka": "smradlavka",
+    "Skřítě": "skrite",
+    "Loukotník": "loukotnik",
+    "Kameníček": "kamenicek",
+    "Slizník": "sliznik",
+    "Korálky": "koralky",
+    "Sladký ořech": "sladky",
+    "Kysle": "kysle",
+    "Červenka": "cervenka",
+    "Pálivý jazyk": "palivyJazyk",
+    "Pálivý jazyk / jazýček": "palivyJazyk"
+};
 
 const surovinyID = {
     "Rudá nať": "rudaNat",
@@ -1440,13 +1079,226 @@ const surovinyID = {
     "alkohol": "alkohol",
     "síra": "sira",
     "miska": "miska",
-    "nádoba": "nadoba"
+    "Flakonek": "nadoba"
 };
 
+function najitTornyNaByliny() {
+    return (postava?.inventar?.zavazadla || []).filter(zavazadlo =>
+        !zavazadlo.nedostupne &&
+        [
+            "Torna na byliny",
+            "Torna na byliny ( Velká )"
+        ].includes(zavazadlo.predmet)
+    );
+}
+
+function najitBezpecnaZavazadlaProAlchymii() {
+
+    return (postava?.inventar?.zavazadla || []).filter(zavazadlo => {
+
+        if (zavazadlo.nedostupne) return false;
+
+        const nazev = zavazadlo.predmet || "";
+
+        // Vyloučíme bylinné torny a vaky na vodu.
+        if (
+            nazev === "Torna na byliny" ||
+            nazev === "Torna na byliny ( Velká )" ||
+            /^Vak na vodu (3|6) l$/i.test(nazev)
+        ) {
+            return false;
+        }
+
+        return true;
+    });
+}
+
+function pocetBeznychSurovinVInventari(idSuroviny) {
+
+    let celkem = 0;
+
+    const nazvySurovin = Object.entries(surovinyID)
+        .filter(([nazev, id]) =>
+            id === idSuroviny && !rostlinneSurovinyID[nazev]
+        )
+        .map(([nazev]) => nazev);
+
+    najitBezpecnaZavazadlaProAlchymii().forEach(zavazadlo => {
+
+        (zavazadlo.obsah || []).forEach(polozka => {
+
+            const nazevPolozky = (polozka.predmet || "").trim().toLowerCase();
+
+if (
+    nazvySurovin.some(nazev => nazevPolozky === nazev.toLowerCase()) ||
+    (idSuroviny === "luj" && nazevPolozky === "sádlo / lůj")
+) {
+                celkem += Number(polozka.pocet) || 1;
+            }
+
+        });
+
+    });
+
+    return celkem;
+}
+
+function pocetSurovinyVInventari(idSuroviny) {
+
+    const nazvy = Object.keys(rostlinneSurovinyID).filter(
+    nazev => rostlinneSurovinyID[nazev] === idSuroviny
+);
+
+    return najitTornyNaByliny().reduce((celkem, torna) => {
+
+        const obsah = torna.obsah || [];
+
+        return celkem + obsah.reduce((soucet, polozka) => {
+
+            if (!nazvy.includes(polozka.predmet)) {
+                return soucet;
+            }
+
+            return soucet + (Number(polozka.pocet) || 1);
+
+        }, 0);
+
+    }, 0);
+}
+
+function maPomuckuVInventari(nazevPomucky) {
+
+    let nalezena = false;
+
+    najitBezpecnaZavazadlaProAlchymii().forEach(zavazadlo => {
+
+        (zavazadlo.obsah || []).forEach(polozka => {
+
+            if (polozka.predmet === nazevPomucky) {
+                nalezena = true;
+            }
+
+        });
+
+    });
+
+    return nalezena;
+}
+
+function obnovitPomuckyZInventare() {
+
+    const maKotlik =
+        maPomuckuVInventari("Kotlík 2 l") ||
+        maPomuckuVInventari("Kotlík 5 l");
+
+    const maAparaturu =
+        maPomuckuVInventari("Aparatura pro alchymii");
+
+    const kotlik = document.getElementById("kotlik2l");
+    const kotlik5 = document.getElementById("kotlik5l");
+    const aparatura = document.getElementById("aparatura");
+
+    if (kotlik) kotlik.textContent =
+        maPomuckuVInventari("Kotlík 2 l") ? "Ano" : "Ne";
+
+    if (kotlik5) kotlik5.textContent =
+        maPomuckuVInventari("Kotlík 5 l") ? "Ano" : "Ne";
+
+    if (aparatura) aparatura.textContent =
+        maAparaturu ? "Ano" : "Ne";
+}
+
+function obnovitSurovinyZInventare() {
+
+    const ids = [...new Set(Object.values(surovinyID))];
+
+    ids.forEach(id => {
+
+        const prvek = document.getElementById(id);
+
+        if (!prvek) return;
+
+        const jeRostlinnaSurovina =
+            Object.values(rostlinneSurovinyID).includes(id);
+
+        const pocet = jeRostlinnaSurovina
+            ? pocetSurovinyVInventari(id)
+            : pocetBeznychSurovinVInventari(id);
+
+        prvek.textContent = pocet;
+    });
+}
+
+function odebratSurovinyZToren(suroviny) {
+
+    // 1. Nejdřív ověříme dostupnost úplně všech surovin.
+    for (const surovina of suroviny) {
+
+        const dostupne = surovina.typ === "rostlinna"
+            ? pocetSurovinyVInventari(surovina.id)
+            : pocetBeznychSurovinVInventari(surovina.id);
+
+        if (dostupne < surovina.mnozstvi) {
+            return false;
+        }
+    }
+
+    // 2. Teprve potom začneme odebírat.
+    for (const surovina of suroviny) {
+
+        const jeRostlinna = surovina.typ === "rostlinna";
+
+        const zavazadla = jeRostlinna
+            ? najitTornyNaByliny()
+            : najitBezpecnaZavazadlaProAlchymii();
+
+        const mapaSurovin = jeRostlinna
+            ? rostlinneSurovinyID
+            : surovinyID;
+
+        const nazvy = Object.keys(mapaSurovin).filter(
+            nazev => mapaSurovin[nazev] === surovina.id
+        );
+
+        let zbyva = surovina.mnozstvi;
+
+        for (const zavazadlo of zavazadla) {
+
+            if (zbyva <= 0) break;
+
+            for (let i = (zavazadlo.obsah || []).length - 1; i >= 0; i--) {
+
+                const polozka = zavazadlo.obsah[i];
+
+                const nazevPolozky = (polozka.predmet || "").trim().toLowerCase();
+
+const odpovidaNazev =
+    nazvy.some(nazev => nazev.toLowerCase() === nazevPolozky) ||
+    (surovina.id === "luj" && nazevPolozky === "sádlo / lůj");
+
+if (!odpovidaNazev) continue;
+
+                const pocet = Number(polozka.pocet ?? 1);
+                const odebrat = Math.min(pocet, zbyva);
+
+                if (odebrat >= pocet) {
+                    zavazadlo.obsah.splice(i, 1);
+                } else {
+                    polozka.pocet = pocet - odebrat;
+                }
+
+                zbyva -= odebrat;
+            }
+        }
+    }
+
+    obnovitSurovinyZInventare();
+    return true;
+}
+
 const pomuckyID = {
-    "sada na vaření": "sadaVareni",
+    "sada na vaření": "kotlik",
     "aparatura": "aparatura",
-  
 };
 
 
@@ -1601,6 +1453,67 @@ function zobrazitVyberVakuProAlchymii() {
     zobrazitUkazatelVodyAlchymie();
 }
 
+function zobrazitVyberCilovehoZavazadla() {
+
+    const select = document.getElementById("ciloveZavazadloLektvaru");
+
+    if (!select || !postava) return;
+
+    const zavazadla = postava.inventar?.zavazadla || [];
+
+    const ulozenyVyber = postava.inventar?.ciloveZavazadloLektvaru;
+    const predchoziVyber = select.value || String(ulozenyVyber || "");
+
+const dostupnaZavazadla = zavazadla.filter(z =>
+    z &&
+    !z.nedostupne &&
+    Array.isArray(z.obsah) &&
+    z.predmet !== "Torna na byliny" &&
+    z.predmet !== "Torna na byliny ( Velká )" &&
+    !/^Vak na vodu (3|6) l$/i.test(z.predmet)
+);
+
+    select.innerHTML =
+        '<option value="">Žádné zavazadlo nevybráno</option>';
+
+    dostupnaZavazadla.forEach(zavazadlo => {
+
+        const option = document.createElement("option");
+
+        option.value = zavazadlo.id;
+        option.textContent = zavazadlo.predmet;
+
+        select.appendChild(option);
+    });
+
+    if (dostupnaZavazadla.some(z =>
+        String(z.id) === String(predchoziVyber)
+    )) {
+        select.value = String(predchoziVyber);
+    }
+}
+
+document.getElementById("ciloveZavazadloLektvaru")
+    ?.addEventListener("change", async function () {
+
+        if (!postava) return;
+
+        if (!postava.inventar) {
+            postava.inventar = {};
+        }
+
+        postava.inventar.ciloveZavazadloLektvaru = this.value;
+
+        const { error } = await supabaseClient
+            .from("postavy")
+            .update({ data: postava })
+            .eq("id", idPostavy);
+
+        if (error) {
+            console.error("Chyba při ukládání cílového zavazadla:", error);
+        }
+    });
+
 document.getElementById("aktivniVakAlchymie")
     ?.addEventListener("change", async function () {
         if (!postava) return;
@@ -1622,6 +1535,98 @@ document.getElementById("aktivniVakAlchymie")
             console.error("Chyba při ukládání vybraného vaku:", error);
         }
     });
+
+function zobrazitVyberLektvaru() {
+
+    const select = document.getElementById("vybranyLektvar");
+
+    if (!select || !postava) return;
+
+    const predchoziVyber = select.value ||
+        postava.alchymie?.vybranyLektvar || "";
+
+    select.innerHTML = '<option value="">Vyber výrobek</option>';
+
+    const vsechnyRecepty = [
+        ...receptyLektvaryData,
+        ...receptyJedyData,
+        ...receptyMastiData,
+        ...receptyOstatniData
+    ];
+
+    vsechnyRecepty.forEach(recept => {
+
+        if (postava.alchymie?.znameRecepty?.[recept.id] !== true) {
+            return;
+        }
+
+        const option = document.createElement("option");
+        option.value = recept.id;
+        option.textContent = recept.jmeno;
+
+        select.appendChild(option);
+    });
+
+    if ([...select.options].some(option =>
+        option.value === String(predchoziVyber)
+    )) {
+        select.value = String(predchoziVyber);
+    }
+}
+
+document.getElementById("vybranyLektvar")
+    ?.addEventListener("change", async function () {
+
+        if (!postava) return;
+
+        if (!postava.alchymie) {
+            postava.alchymie = {};
+        }
+
+        postava.alchymie.vybranyLektvar = this.value;
+
+        const { error } = await supabaseClient
+            .from("postavy")
+            .update({ data: postava })
+            .eq("id", idPostavy);
+
+        if (error) {
+            console.error("Chyba při ukládání vybraného lektvaru:", error);
+        }
+    });
+
+const tlacitkoVyrobit = document.getElementById("vyrobitVybranyLektvar");
+
+if (tlacitkoVyrobit) {
+    tlacitkoVyrobit.addEventListener("click", function () {
+
+        const idVyrobku = document.getElementById("vybranyLektvar").value;
+
+        if (!idVyrobku) {
+            zobrazitHlasku("Nejdřív vyber výrobek.");
+            return;
+        }
+
+        const vsechnyRecepty = [
+            ...receptyLektvaryData,
+            ...receptyJedyData,
+            ...receptyMastiData,
+            ...receptyOstatniData
+        ];
+
+        const recept = vsechnyRecepty.find(
+            r => String(r.id) === String(idVyrobku)
+        );
+
+        if (!recept) {
+            zobrazitHlasku("Vybraný recept se nepodařilo najít.");
+            return;
+        }
+
+        vyrobit(recept);
+        });
+}
+    
 
 function odebratVoduZAktivnihoVaku(mnozstvi, vak) {
     if (mnozstvi <= 0 || !vak) return;
@@ -1661,20 +1666,30 @@ function zpracovatRecept(recept) {
 
     mnozstviVody += mnozstvi * 0.5;
 
+} else if (rostlinneSurovinyID[nazev]) {
+
+    suroviny.push({
+    id: rostlinneSurovinyID[nazev],
+    nazev: nazev,
+    typ: "rostlinna",
+    mnozstvi: mnozstvi
+});
+
 } else if (surovinyID[nazev]) {
 
-            suroviny.push({
-                id: surovinyID[nazev],
-                mnozstvi: mnozstvi
-            });
+    suroviny.push({
+    id: surovinyID[nazev],
+    nazev: nazev,
+    typ: "bezna",
+    mnozstvi: mnozstvi
+});
 
-        } else if (pomuckyID[nazev]) {
-
-            pomucky.push({
-                id: pomuckyID[nazev]
-            });
-
-        }
+} else if (pomuckyID[nazev]) {
+    pomucky.push({
+        id: pomuckyID[nazev],
+        nazev: nazev
+    });
+}
     });
 
  return {
@@ -1719,6 +1734,47 @@ function zobrazitPotvrzeni(text, potvrdit, zrusit) {
     pozadi.style.display = "flex";
 }
 
+function najitPredmetVCeniku(nazev) {
+
+    function prohledat(objekt) {
+
+        if (!objekt || typeof objekt !== "object") {
+            return null;
+        }
+
+        if (Array.isArray(objekt)) {
+
+            for (const polozka of objekt) {
+
+                if (polozka && polozka.nazev === nazev) {
+                    return polozka;
+                }
+
+                const vysledek = prohledat(polozka);
+
+                if (vysledek) {
+                    return vysledek;
+                }
+            }
+
+        } else {
+
+            for (const hodnota of Object.values(objekt)) {
+
+                const vysledek = prohledat(hodnota);
+
+                if (vysledek) {
+                    return vysledek;
+                }
+            }
+        }
+
+        return null;
+    }
+
+    return prohledat(cenikData);
+}
+
 async function vyrobit(recept) {
 
     if (!postava || !postava.alchymie) {
@@ -1736,6 +1792,71 @@ async function vyrobit(recept) {
 }
 
     const receptData = zpracovatRecept(recept);
+    
+    // Kontrola cílového zavazadla
+const idCilovehoZavazadla =
+    document.getElementById("ciloveZavazadloLektvaru")?.value;
+
+const ciloveZavazadlo = postava.inventar?.zavazadla
+    ?.find(z => String(z.id) === String(idCilovehoZavazadla));
+
+if (!ciloveZavazadlo) {
+    zobrazitHlasku(
+        "Nejdřív vyber zavazadlo, do kterého chceš lektvar uložit."
+    );
+    return;
+}
+
+// Najdeme hotový výrobek v ceníku
+const vyrobek = najitPredmetVCeniku(recept.jmeno);
+
+if (!vyrobek) {
+    zobrazitHlasku(
+        "Lektvar \"" + recept.jmeno + "\" nebyl nalezen v ceníku."
+    );
+    return;
+}
+
+// Do torny na byliny lektvary nepatří
+if (
+    ciloveZavazadlo.predmet === "Torna na byliny" ||
+    ciloveZavazadlo.predmet === "Torna na byliny ( Velká )"
+) {
+    zobrazitHlasku(
+        "Do torny na byliny nelze ukládat hotové lektvary."
+    );
+    return;
+}
+
+// Kontrola volné kapacity
+const velikostLektvaru = Number(vyrobek.kbel) || 0;
+if (!(velikostLektvaru > 0)) {
+    zobrazitHlasku(
+        "U lektvaru \"" + recept.jmeno +
+        "\" není v ceníku uveden platný objem."
+    );
+    return;
+}
+const kapacita = Number(ciloveZavazadlo.kapacita_kbel) || 0;
+
+const obsazeno = (ciloveZavazadlo.obsah || []).reduce(
+    (soucet, polozka) => {
+        const velikost = /^Vak na vodu (3|6) l$/i.test(polozka.predmet)
+            ? Number(polozka.voda_litru) || 0
+            : (Number(polozka.kbel) || 0) *
+              (Number(polozka.pocet) || 1);
+
+        return soucet + velikost;
+    },
+    0
+);
+
+if (obsazeno + velikostLektvaru > kapacita + 0.000000001) {
+    zobrazitHlasku(
+        "V cílovém zavazadle už není dost místa na lektvar."
+    );
+    return;
+}
 
 let aktivniVakAlchymie = null;
 
@@ -1764,55 +1885,58 @@ if (receptData.mnozstviVody > 0) {
     }
 }
 
-    // Kontrola surovin
-    for (const surovina of receptData.suroviny) {
+    // Kontrola surovin podle skutečného inventáře
+for (const surovina of receptData.suroviny) {
 
-        const prvek = document.getElementById(surovina.id);
+    const dostupne = surovina.typ === "rostlinna"
+    ? pocetSurovinyVInventari(surovina.id)
+    : pocetBeznychSurovinVInventari(surovina.id);
 
-        if (!prvek) {
-            zobrazitHlasku("Surovina nebyla nalezena.");
-            return;
-        }
+    if (dostupne < surovina.mnozstvi) {
 
-        const mnozstvi =
-            parseInt(prvek.textContent) || 0;
+        const chybi = surovina.mnozstvi - dostupne;
 
-        if (mnozstvi < surovina.mnozstvi) {
+        zobrazitHlasku(
+            "Na výrobu nemáš dost suroviny:\n\n" +
+            surovina.nazev +
+            " – chybí " +
+            chybi +
+            " ks."
+        );
 
-            const radek = prvek.closest("tr");
-            const nazev = radek.querySelector("td").textContent.trim();
+        return;
+    }
+}
 
-            const chybi =
-                surovina.mnozstvi - mnozstvi;
+    // Kontrola pomůcek podle inventáře
+for (const pomucka of receptData.pomucky) {
 
-            zobrazitHlasku(
-    "Na výrobu nemáš dost suroviny:\n\n" +
-    nazev +
-    " – chybí " +
-    chybi +
-    " ks."
-);
+    let dostupna = false;
 
-            return;
-        }
+    if (pomucka.id === "kotlik") {
+
+        dostupna =
+            maPomuckuVInventari("Kotlík 2 l") ||
+            maPomuckuVInventari("Kotlík 5 l");
+
+    } else if (pomucka.id === "aparatura") {
+
+        dostupna =
+            maPomuckuVInventari("Aparatura pro alchymii");
     }
 
-    // Kontrola pomůcek
-    for (const pomucka of receptData.pomucky) {
+    if (!dostupna) {
 
-        const prvek =
-            document.getElementById(pomucka.id);
+        zobrazitHlasku(
+            "K výrobě potřebuješ pomůcku: " +
+            (pomucka.id === "kotlik"
+                ? "Kotlík 2 l nebo Kotlík 5 l"
+                : "Aparatura pro alchymii")
+        );
 
-        if (!prvek || !prvek.checked) {
-
-            zobrazitHlasku(
-    "K výrobě potřebuješ pomůcku: " +
-    pomucka.id
-);
-
-            return;
-        }
+        return;
     }
+}
 
     // Vlastní potvrzovací okno
    
@@ -1826,21 +1950,10 @@ if (receptData.mnozstviVody > 0) {
         async function() {
 
     // Suroviny se spotřebují vždy
-            receptData.suroviny.forEach(function(surovina) {
-
-                const prvek =
-                    document.getElementById(surovina.id);
-
-                let mnozstvi =
-                    parseInt(prvek.textContent) || 0;
-
-                mnozstvi -= surovina.mnozstvi;
-
-                prvek.textContent = mnozstvi;
-
-                postava.alchymie[surovina.id] =
-                    mnozstvi;
-            });
+if (!odebratSurovinyZToren(receptData.suroviny)) {
+    zobrazitHlasku("Nepodařilo se odebrat suroviny z inventáře.");
+    return;
+}
 
 // Spotřeba vody
 odebratVoduZAktivnihoVaku(
@@ -1849,23 +1962,19 @@ odebratVoduZAktivnihoVaku(
 );
 zobrazitVyberVakuProAlchymii();
 
-            // Přidání vyrobeného předmětu
-            if (!postava.alchymie.recepty) {
-                postava.alchymie.recepty = {};
-            }
+            // Přidání vyrobeného lektvaru do cílového zavazadla
+if (!Array.isArray(ciloveZavazadlo.obsah)) {
+    ciloveZavazadlo.obsah = [];
+}
 
-            const id = recept.id;
+ciloveZavazadlo.obsah.push({
+    id: crypto.randomUUID(),
+    predmet: vyrobek.nazev,
+    kbel: velikostLektvaru,
+    pocet: 1
+});
 
-            postava.alchymie.recepty[id] =
-                (postava.alchymie.recepty[id] || 0) + 1;
 
-            const pocet =
-                document.getElementById("pocet-" + id);
-
-            if (pocet) {
-                pocet.textContent =
-                    postava.alchymie.recepty[id];
-            }
 
             const { error } = await supabaseClient
     .from("postavy")
@@ -1888,22 +1997,11 @@ if (error) {
         // NE
        async function() {
 
-    // Suroviny se spotřebují i při neúspěchu
-            receptData.suroviny.forEach(function(surovina) {
-
-                const prvek =
-                    document.getElementById(surovina.id);
-
-                let mnozstvi =
-                    parseInt(prvek.textContent) || 0;
-
-                mnozstvi -= surovina.mnozstvi;
-
-                prvek.textContent = mnozstvi;
-
-                postava.alchymie[surovina.id] =
-                    mnozstvi;
-            });
+   // Suroviny se spotřebují i při neúspěchu
+if (!odebratSurovinyZToren(receptData.suroviny)) {
+    zobrazitHlasku("Nepodařilo se odebrat suroviny z inventáře.");
+    return;
+}
 // Spotřeba vody
 odebratVoduZAktivnihoVaku(
     receptData.mnozstviVody,
@@ -1930,90 +2028,8 @@ if (error) {
         }
     );
 }
-async function pouzitLektvar(id) {
 
-    if (!postava || !postava.alchymie) {
-        return;
-    }
 
-    if (!postava.alchymie.recepty) {
-        postava.alchymie.recepty = {};
-    }
-
-    let pocet = postava.alchymie.recepty[id] || 0;
-
-    if (pocet <= 0) {
-        zobrazitHlasku("Tento předmět nemáš.");
-        return;
-    }
-
-    pocet--;
-
-    postava.alchymie.recepty[id] = pocet;
-
-    const prvek = document.getElementById("pocet-" + id);
-
-    if (prvek) {
-        prvek.textContent = pocet;
-    }
-
-    const { error } = await supabaseClient
-        .from("postavy")
-        .update({
-            data: postava
-        })
-        .eq("id", idPostavy);
-
-    if (error) {
-        console.error("Chyba při použití předmětu:", error);
-        return;
-    }
-
-    zobrazitHlasku(
-        "Použil jsi předmět.",
-        "Alchymie"
-    );
-
-}
-async function pridatLektvar(id) {
-
-    if (!postava || !postava.alchymie) {
-        return;
-    }
-
-    if (!postava.alchymie.recepty) {
-        postava.alchymie.recepty = {};
-    }
-
-    let pocet = postava.alchymie.recepty[id] || 0;
-
-    pocet++;
-
-    postava.alchymie.recepty[id] = pocet;
-
-    const prvek = document.getElementById("pocet-" + id);
-
-    if (prvek) {
-        prvek.textContent = pocet;
-    }
-
-    const { error } = await supabaseClient
-        .from("postavy")
-        .update({
-            data: postava
-        })
-        .eq("id", idPostavy);
-
-    if (error) {
-        console.error("Chyba při přidávání předmětu:", error);
-        return;
-    }
-
-    zobrazitHlasku(
-        "Přidal jsi 1 kus.",
-        "Alchymie"
-    );
-}
 
 function zobrazitHlasku(text, nadpis = "Alchymie") {
 
@@ -2067,61 +2083,7 @@ async function zmenitZnalostReceptu(id, znam) {
         zobrazitHlasku("Znalost receptu se nepodařilo uložit.");
     }
 }
-async function ulozitAlchymiiBezHlasky() {
 
-    if (!postava) return;
-
-    postava.alchymie = {
-
-        rudaNat: parseInt(document.getElementById("rudaNat").textContent) || 0,
-        plivnik: parseInt(document.getElementById("plivnik").textContent) || 0,
-        hertel: parseInt(document.getElementById("hertel").textContent) || 0,
-        zobatec: parseInt(document.getElementById("zobatec").textContent) || 0,
-        mecovnicek: parseInt(document.getElementById("mecovnicek").textContent) || 0,
-        trapalka: parseInt(document.getElementById("trapalka").textContent) || 0,
-        zlatnicek: parseInt(document.getElementById("zlatnicek").textContent) || 0,
-        avelinskaRuze: parseInt(document.getElementById("avelinskaRuze").textContent) || 0,
-
-        dubovenka: parseInt(document.getElementById("dubovenka").textContent) || 0,
-        smradlavka: parseInt(document.getElementById("smradlavka").textContent) || 0,
-        skrite: parseInt(document.getElementById("skrite").textContent) || 0,
-        loukotnik: parseInt(document.getElementById("loukotnik").textContent) || 0,
-        kamenicek: parseInt(document.getElementById("kamenicek").textContent) || 0,
-        sliznik: parseInt(document.getElementById("sliznik").textContent) || 0,
-
-        koralky: parseInt(document.getElementById("koralky").textContent) || 0,
-        sladky: parseInt(document.getElementById("sladky").textContent) || 0,
-        kysle: parseInt(document.getElementById("kysle").textContent) || 0,
-        cervenka: parseInt(document.getElementById("cervenka").textContent) || 0,
-        palivyJazyk: parseInt(document.getElementById("palivyJazyk").textContent) || 0,
-
-        sul: parseInt(document.getElementById("sul").textContent) || 0,
-        
-        luj: parseInt(document.getElementById("luj").textContent) || 0,
-        alkohol: parseInt(document.getElementById("alkohol").textContent) || 0,
-        sira: parseInt(document.getElementById("sira").textContent) || 0,
-        miska: parseInt(document.getElementById("miska").textContent) || 0,
-        nadoba: parseInt(document.getElementById("nadoba").textContent) || 0,
-
-        sadaVareni: document.getElementById("sadaVareni").checked,
-        aparatura: document.getElementById("aparatura").checked,
-     
-                recepty: postava.alchymie.recepty || {},
-
-        znameRecepty: postava.alchymie.znameRecepty || {}
-    };
-
-   const { error } = await supabaseClient
-    .from("postavy")
-    .update({
-        data: postava
-    })
-    .eq("id", idPostavy);
-
-if (error) {
-    console.error("Chyba při ukládání alchymie:", error);
-}
-}
 
 function zobrazitReceptyOstatni() {
     const tabulka = document.getElementById("receptyOstatni");
@@ -2146,31 +2108,15 @@ function zobrazitReceptyOstatni() {
             <td>${recept.vyroba}</td>
             <td>${recept.ucinek}</td>
             <td>${recept.narocnost}</td>
-            <td>
-   <div class="pocet-lektvaru">
-    <span id="pocet-${recept.id}">0</span>
-
-    <div>
-        <button type="button" onclick="pouzitLektvar('${recept.id}')">
-            Použít
-        </button>
-
-        <button type="button" onclick="pridatLektvar('${recept.id}')">
-            +1
-        </button>
-    </div>
-</div>
-</td>
-            <td>
-                <button type="button" onclick='vyrobit(${JSON.stringify(recept)})'>Vyrobit</button>
-            </td>
+            
+            
         `;
 
         tabulka.appendChild(radek);
     });
 }
 
-zobrazitReceptyOstatni();
+
 
 function zobrazitReceptyMasti() {
     const tabulka = document.getElementById("receptyMasti");
@@ -2195,31 +2141,15 @@ function zobrazitReceptyMasti() {
             <td>${recept.vyroba}</td>
             <td>${recept.ucinek}</td>
             <td>${recept.narocnost}</td>
-            <td>
-    <div class="pocet-lektvaru">
-    <span id="pocet-${recept.id}">0</span>
-
-    <div>
-        <button type="button" onclick="pouzitLektvar('${recept.id}')">
-            Použít
-        </button>
-
-        <button type="button" onclick="pridatLektvar('${recept.id}')">
-            +1
-        </button>
-    </div>
-</div>
-</td>
-            <td>
-                <button type="button" onclick='vyrobit(${JSON.stringify(recept)})'>Vyrobit</button>
-            </td>
+            
+            
         `;
 
         tabulka.appendChild(radek);
     });
 }
 
-zobrazitReceptyMasti();
+
 function zobrazitReceptyJedy() {
     const tabulka = document.getElementById("receptyJedy");
     tabulka.innerHTML = "";
@@ -2243,31 +2173,15 @@ function zobrazitReceptyJedy() {
             <td>${recept.vyroba}</td>
             <td>${recept.ucinek}</td>
             <td>${recept.narocnost}</td>
-            <td>
-    <div class="pocet-lektvaru">
-    <span id="pocet-${recept.id}">0</span>
-
-    <div>
-        <button type="button" onclick="pouzitLektvar('${recept.id}')">
-            Použít
-        </button>
-
-        <button type="button" onclick="pridatLektvar('${recept.id}')">
-            +1
-        </button>
-    </div>
-</div>
-</td>
-            <td>
-                <button type="button" onclick='vyrobit(${JSON.stringify(recept)})'>Vyrobit</button>
-            </td>
+            
+           
         `;
 
         tabulka.appendChild(radek);
     });
 }
 
-zobrazitReceptyJedy();
+
 
 function zobrazitReceptyLektvary() {
 
@@ -2295,31 +2209,15 @@ function zobrazitReceptyLektvary() {
             <td>${recept.vyroba}</td>
             <td>${recept.ucinek}</td>
             <td>${recept.narocnost}</td>
-            <td>
-    <div class="pocet-lektvaru">
-    <span id="pocet-${recept.id}">0</span>
-
-    <div>
-        <button type="button" onclick="pouzitLektvar('${recept.id}')">
-            Použít
-        </button>
-
-        <button type="button" onclick="pridatLektvar('${recept.id}')">
-            +1
-        </button>
-    </div>
-</div>
-</td>
-            <td>
-                <button type="button" onclick='vyrobit(${JSON.stringify(recept)})'>Vyrobit</button>
-            </td>
+            
+            
         `;
 
         tabulka.appendChild(radek);
     });
 }
 
-zobrazitReceptyLektvary();
+
 
 
 </script>

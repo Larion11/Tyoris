@@ -884,13 +884,12 @@ async function naplnitVakNaVodu(idVaku) {
     } else {
         const obsazenoBezVaku = zavazadlo.obsah.reduce(
             (soucet, polozka) => {
-                if (polozka.id === idVaku) return soucet;
+                if (polozka.id === idVaku) return soucet + 0.5;
 
                 return soucet + (
                     jeVakNaVodu(polozka.predmet)
-                        ? mnozstviVodyVeVaku(polozka)
-                        : (Number(polozka.kbel) || 0) *
-                          (Number(polozka.pocet) || 1)
+    ? 0.5 + mnozstviVodyVeVaku(polozka)
+    : (Number(polozka.kbel) || 0) * (Number(polozka.pocet) || 1)
                 );
             },
             0
@@ -2545,7 +2544,7 @@ if (zavazadlo.nedostupne) {
     return;
 }
     const velikost = jeVakNaVodu(predmet.nazev)
-    ? 0
+    ? 0.5
     : (Number(predmet.kbel) || 0);
     const kapacita = Number(zavazadlo.kapacita_kbel) || 0;
 
