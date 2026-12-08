@@ -1166,15 +1166,30 @@ function pocetSurovinyVInventari(idSuroviny) {
     }, 0);
 }
 
+
 function maPomuckuVInventari(nazevPomucky) {
 
     let nalezena = false;
 
     najitBezpecnaZavazadlaProAlchymii().forEach(zavazadlo => {
 
+        // Kontrola obsahu zavazadla.
         (zavazadlo.obsah || []).forEach(polozka => {
 
             if (polozka.predmet === nazevPomucky) {
+                nalezena = true;
+            }
+
+        });
+
+        // Kontrola vnějších poutek.
+        (zavazadlo.vnejsi_poutka || []).forEach(polozka => {
+
+            if (
+                polozka &&
+                !polozka.nedostupne &&
+                polozka.predmet === nazevPomucky
+            ) {
                 nalezena = true;
             }
 
@@ -1184,6 +1199,7 @@ function maPomuckuVInventari(nazevPomucky) {
 
     return nalezena;
 }
+
 
 function obnovitPomuckyZInventare() {
 
